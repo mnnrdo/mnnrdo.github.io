@@ -21,6 +21,7 @@
     --accent-hover: #7c2443;
     --accent-soft: rgba(147, 46, 81, 0.08);
     --accent-border: rgba(147, 46, 81, 0.25);
+    --ok: #2f6f5e;
     --line: #e4dbde;
     --track: #eae2e5;
     --topbar-bg: rgba(255, 253, 249, 0.92);
@@ -39,6 +40,7 @@
     --accent-hover: #ee82a9;
     --accent-soft: rgba(224, 108, 150, 0.14);
     --accent-border: rgba(224, 108, 150, 0.34);
+    --ok: #5ec4a8;
     --line: #332c42;
     --track: #2c253a;
     --topbar-bg: rgba(21, 18, 27, 0.90);
@@ -893,8 +895,8 @@
         <div class="kpi-lbl" data-en="BSc Statistical Case Studies grade (Université Bretagne Sud)" data-fr="Note d’Étude de cas statistique en L3 (Université Bretagne Sud)">BSc Statistical Case Studies grade (Université Bretagne Sud)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">~100k</div>
-        <div class="kpi-lbl" data-en="Hospital encounters modeled in Python (UCI Diabetes 130-US)" data-fr="Séjours hospitaliers analysés en Python (UCI Diabetes 130-US)">Hospital encounters modeled in Python (UCI Diabetes 130-US)</div>
+        <div class="kpi-val">783</div>
+        <div class="kpi-lbl" data-en="LoL matches modeled via Riot API (out-of-time AUC 0.862 · 2D KDE)" data-fr="Parties LoL analysées via API Riot (AUC temporelle 0,862 · KDE 2D)">LoL matches modeled via Riot API (out-of-time AUC 0.862 · 2D KDE)</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">955/990</div>
@@ -1159,6 +1161,98 @@
             <strong>Methodological discipline:</strong> Balancing covariates via Mahalanobis distance (Student p &gt; 0.61 on age, height, weight) and checking sex imbalance via two-way ANOVA (Group p = 0.0078 vs. Sex p = 0.0695) ensured motor differences were not artifacts of body size.
           </p>
         </div>
+      </div>
+    </article>
+
+    <!-- LOL DATA SCIENCE CASE STUDY -->
+    <article class="study-card">
+      <div class="study-top">
+        <div>
+          <span class="study-badge" data-en="Personal Flagship Study · R · Riot API · Econometrics &amp; 2D Spatial KDE" data-fr="Étude personnelle phare · R · API Riot · Économétrie &amp; KDE spatiale 2D">Personal Flagship Study · R · Riot API · Econometrics &amp; 2D Spatial KDE</span>
+          <h3 class="study-title" data-en="League of Legends — Separating Real Skill Progression from Context Confounding" data-fr="League of Legends — Distinguer progression réelle et biais de contexte">League of Legends — Separating Real Skill Progression from Context Confounding</h3>
+        </div>
+        <div class="study-links">
+          <a class="btn primary" style="padding:6px 13px; font-size:11.5px;" href="https://mnnrdo.github.io/lol-match-analysis/" target="_blank" rel="noopener" data-en="Explore Live Dashboard ↗" data-fr="Ouvrir le tableau de bord live ↗">Explore Live Dashboard ↗</a>
+          <a class="chip-link" href="https://github.com/mnnrdo/lol-match-analysis" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <p class="study-lead"
+         data-en="End-to-end personal Data Science study in R across <strong>783 anonymized matches</strong> over 21 months collected via the Riot Games API (<code>Match-v5</code>, <code>League-v4</code>, <code>/timeline</code>, Data Dragon) — 723 usable PvP games across 244 sessions and 198 minute-by-minute timelines (3,428 2D spatial events, zero PII or committed API keys). Combines a reusable unlimited multi-account ETL generator (<code>run_my_analysis.R</code>), session-clustered econometric inference (CR1 SEs, BH/Holm corrections), calibrated out-of-time validation, and a standalone interactive GitHub Pages dashboard."
+         data-fr="Étude de cas Data Science complète en R sur <strong>783 parties anonymisées</strong> sur 21 mois collectées via l’API Riot Games (<code>Match-v5</code>, <code>League-v4</code>, <code>/timeline</code>, Data Dragon) — 723 parties PvP exploitables (244 sessions, 4 phases) et 198 timelines minute par minute (3 428 événements spatiaux 2D, 0 donnée personnelle ni clé API). Combine un pipeline ETL multi-comptes réutilisable (<code>run_my_analysis.R</code>), une inférence économétrique rigoureuse (SE regroupées par session CR1, BH/Holm), une validation temporelle calibrée et un tableau de bord web autonome.">
+        End-to-end personal Data Science study in R across <strong>783 anonymized matches</strong> over 21 months collected via the Riot Games API (<code>Match-v5</code>, <code>League-v4</code>, <code>/timeline</code>, Data Dragon) — 723 usable PvP games across 244 sessions and 198 minute-by-minute timelines (3,428 2D spatial events, zero PII or committed API keys). Combines a reusable unlimited multi-account ETL generator (<code>run_my_analysis.R</code>), session-clustered econometric inference (CR1 SEs, BH/Holm corrections), calibrated out-of-time validation, and a standalone interactive GitHub Pages dashboard.
+      </p>
+
+      <div class="two-col" style="margin-bottom:18px;">
+        <div class="viz-box">
+          <div class="viz-title" data-en="Key Econometric Findings &amp; Out-of-Time Validation" data-fr="Résultats économétriques &amp; validation temporelle">Key Econometric Findings &amp; Out-of-Time Validation</div>
+          <svg viewBox="0 0 430 222" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoL Data Science Simpson paradox and out-of-time validation metrics">
+            <text x="8" y="15" font-family="Archivo, sans-serif" font-size="10" font-weight="700" fill="var(--muted)">SIMPSON’S PARADOX ON GOLD / MIN (AGGREGATED VS STRATIFIED)</text>
+
+            <text x="8" y="40" font-family="Lato, sans-serif" font-size="11" fill="var(--ink)">Aggregated (naive)</text>
+            <line x1="178" y1="24" x2="178" y2="95" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <rect x="155" y="29" width="23" height="15" rx="3" fill="var(--accent)"/>
+            <text x="148" y="41" text-anchor="end" font-family="Lato, sans-serif" font-size="11" font-weight="700" fill="var(--accent)">−6.5</text>
+
+            <text x="8" y="64" font-family="Lato, sans-serif" font-size="11" fill="var(--ink)">Classic (Draft/Ranked)</text>
+            <rect x="178" y="53" width="102" height="15" rx="3" fill="var(--ok)"/>
+            <text x="287" y="65" font-family="Lato, sans-serif" font-size="11" font-weight="700" fill="var(--ok)">+28.5 / min</text>
+
+            <text x="8" y="88" font-family="Lato, sans-serif" font-size="11" fill="var(--ink)">Swiftplay (stratified)</text>
+            <rect x="178" y="77" width="156" height="15" rx="3" fill="var(--ok)"/>
+            <text x="341" y="89" font-family="Lato, sans-serif" font-size="11" font-weight="700" fill="var(--ok)">+43.7 / min</text>
+
+            <line x1="8" y1="108" x2="422" y2="108" stroke="var(--line)" stroke-width="1"/>
+            <text x="8" y="126" font-family="Archivo, sans-serif" font-size="10" font-weight="700" fill="var(--muted)">STRICT OUT-OF-TIME VALIDATION (TRAIN P1–P3 → TEST P4) &amp; CR1 INFERENCE</text>
+
+            <rect x="8" y="137" width="130" height="76" rx="7" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="20" y="162" font-family="Cormorant Garamond, serif" font-size="23" font-weight="600" fill="var(--accent)">0.862</text>
+            <text x="20" y="180" font-family="Lato, sans-serif" font-size="10.5" fill="var(--ink)">Temporal AUC (n=159)</text>
+            <text x="20" y="194" font-family="Lato, sans-serif" font-size="9.8" fill="var(--muted)">Slope 0.97 · Brier 0.151</text>
+
+            <rect x="150" y="137" width="130" height="76" rx="7" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="162" y="162" font-family="Cormorant Garamond, serif" font-size="23" font-weight="600" fill="var(--accent)">+0.52</text>
+            <text x="162" y="180" font-family="Lato, sans-serif" font-size="10.5" fill="var(--ink)">Vision/min (Draft CR1)</text>
+            <text x="162" y="194" font-family="Lato, sans-serif" font-size="9.8" fill="var(--muted)">p = 1.0e-12 · transferable</text>
+
+            <rect x="292" y="137" width="130" height="76" rx="7" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="304" y="162" font-family="Cormorant Garamond, serif" font-size="23" font-weight="600" fill="var(--accent)">OR 1.13</text>
+            <text x="304" y="180" font-family="Lato, sans-serif" font-size="10.5" fill="var(--ink)">No tilt effect (p=0.65)</text>
+            <text x="304" y="194" font-family="Lato, sans-serif" font-size="9.8" fill="var(--muted)">After ≥2 losses in session</text>
+          </svg>
+        </div>
+
+        <div style="font-size:14.2px; color:var(--ink-soft);">
+          <p style="margin-bottom:9px;"
+             data-en="<strong>Hidden bias &amp; confounding audit:</strong> Inspecting raw <code>queueId</code> uncovered 32 bot/AI games silently mixed into <code>SWIFTPLAY</code> (96.9% WR), 23 remakes, and strong queue drift across phases — including Ranked Flex (+274 lobby levels) inflating apparent opponent rank and DuoQ shifting Ranked Solo/Duo lobbies by +334 pts (<em>p</em> = 0.0062)."
+             data-fr="<strong>Audit des biais cachés :</strong> L’inspection de <code>queueId</code> a révélé 32 parties contre l’IA masquées dans <code>SWIFTPLAY</code> (96,9 % WR), 23 remakes et une forte dérive des files — la Ranked Flex (+274 niveaux) gonflant artificiellement le niveau brut des lobbys, et le DuoQ décalant la Solo/Duo de +334 pts (<em>p</em> = 0,0062).">
+            <strong>Hidden bias &amp; confounding audit:</strong> Inspecting raw <code>queueId</code> uncovered 32 bot/AI games silently mixed into <code>SWIFTPLAY</code> (96.9% WR), 23 remakes, and strong queue drift across phases — including Ranked Flex (+274 lobby levels) inflating apparent opponent rank and DuoQ shifting Ranked Solo/Duo lobbies by +334 pts (<em>p</em> = 0.0062).
+          </p>
+          <p style="margin-bottom:9px;"
+             data-en="<strong>Causal &amp; game-dynamics modeling:</strong> Session-clustered CR1 regressions separate general learning (+0.356 vision/min per 100 games, <em>p</em> = 4.6e-16) from single-champion familiarity (<em>p</em> = 0.69), quantify Snowball × Duration decay (71–75% WR &lt;25 min → 50% &gt;35 min, <em>p</em> = 4.6e-07), and unpack reverse causality (T3 boots at 90.3% WR)."
+             data-fr="<strong>Dynamiques de jeu &amp; causalité inverse :</strong> Les régressions CR1 isolent un apprentissage transférable (+0,356 vision/min par 100 parties, <em>p</em> = 4,6e-16) de l’habitude d’un champion (<em>p</em> = 0,69), quantifient l’interaction Snowball × Durée (71–75 % WR &lt;25 min → 50 % &gt;35 min, <em>p</em> = 4,6e-07) et décryptent la causalité inverse (bottes T3 à 90,3 % WR).">
+            <strong>Causal &amp; game-dynamics modeling:</strong> Session-clustered CR1 regressions separate general learning (+0.356 vision/min per 100 games, <em>p</em> = 4.6e-16) from single-champion familiarity (<em>p</em> = 0.69), quantify Snowball × Duration decay (71–75% WR &lt;25 min → 50% &gt;35 min, <em>p</em> = 4.6e-07), and unpack reverse causality (T3 boots at 90.3% WR).
+          </p>
+          <div class="tag-list">
+            <span class="tag accent">21 ggplot2 figures</span>
+            <span class="tag">CR1 Clustered SEs</span>
+            <span class="tag">BH / Holm</span>
+            <span class="tag">2D Canvas KDE (map11)</span>
+            <span class="tag">g-computation</span>
+            <span class="tag">Reusable Multi-Account ETL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-grid-2">
+        <a class="media-card" href="https://mnnrdo.github.io/lol-match-analysis/" target="_blank" rel="noopener">
+          <img class="theme-img" src="assets/lol-overview-light.png" data-light="assets/lol-overview-light.png" data-dark="assets/lol-overview-dark.png" alt="League of Legends Data Science interactive dashboard overview and verified KPIs">
+          <div class="media-card-cap"><span data-en="Interactive Case Study · 3 Reading Modes &amp; Verified KPIs" data-fr="Étude de cas interactive · 3 modes de lecture &amp; KPI vérifiés">Interactive Case Study · 3 Reading Modes &amp; Verified KPIs</span><span>↗</span></div>
+        </a>
+        <a class="media-card" href="https://mnnrdo.github.io/lol-match-analysis/" target="_blank" rel="noopener">
+          <img class="theme-img" src="assets/lol-kde-light.png" data-light="assets/lol-kde-light.png" data-dark="assets/lol-kde-dark.png" alt="Calibrated 2D KDE spatial density map on Summoner's Rift across 3,428 timeline events">
+          <div class="media-card-cap"><span data-en="Calibrated 2D KDE Spatial Map · 3,428 Events (map11)" data-fr="Carte de densité 2D KDE calibrée · 3 428 événements (map11)">Calibrated 2D KDE Spatial Map · 3,428 Events (map11)</span><span>↗</span></div>
+        </a>
       </div>
     </article>
   </section>
