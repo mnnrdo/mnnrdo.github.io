@@ -494,6 +494,52 @@
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
+  .media-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--ink);
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .media-card:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .media-card img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1440 / 980;
+    object-fit: cover;
+    object-position: top;
+  }
+  .media-card-cap {
+    padding: 8px 12px;
+    font-family: "Archivo", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  .media-card:hover .media-card-cap { color: var(--accent); }
+  .editor-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .editor-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
 
   /* Compact 3-card row for ongoing/M1 */
   .three-col {
@@ -1268,26 +1314,51 @@
     <article class="study-card">
       <div class="study-top">
         <div>
-          <span class="study-badge" data-en="Open-Source Tool · Python / JS / HTML · Zero Dependencies" data-fr="Outil open-source · Python / JS / HTML · Zéro dépendance">Open-Source Tool · Python / JS / HTML · Zero Dependencies</span>
-          <h3 class="study-title" data-en="Narrative Wiki Editor — Human-in-the-Loop AI Revision Tool" data-fr="Narrative Wiki Editor — Éditeur narratif assisté par IA">Narrative Wiki Editor — Human-in-the-Loop AI Revision Tool</h3>
+          <span class="study-badge" data-en="Open-Source Tool · MIT · Python / JS / HTML · Zero Dependencies · 8/8 Tests" data-fr="Outil open-source · MIT · Python / JS / HTML · Zéro dépendance · Tests 8/8">Open-Source Tool · MIT · Python / JS / HTML · Zero Dependencies · 8/8 Tests</span>
+          <h3 class="study-title" data-en="Narrative Wiki Editor — Relationship Graph, Epistemic Matrix &amp; Consistency Audit" data-fr="Narrative Wiki Editor — Graphe de relations, matrice des savoirs &amp; audit narratif">Narrative Wiki Editor — Relationship Graph, Epistemic Matrix &amp; Consistency Audit</h3>
         </div>
         <div class="study-links">
-          <a class="btn primary" style="padding:6px 13px; font-size:11.5px;" id="editor-demo-link" href="editor/index.html?lang=en&amp;theme=light#acte-1" target="_blank" rel="noopener" data-en="Try Live Demo (FR / EN) ↗" data-fr="Essayer la démo live (FR / EN) ↗">Try Live Demo (FR / EN) ↗</a>
-          <a class="chip-link" href="https://github.com/mnnrdo/narrative-wiki-editor" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn primary editor-deeplink" style="padding:6px 13px; font-size:11.5px;" id="editor-demo-link" data-editor-extra="" data-editor-hash="#acte-1" href="editor/index.html?lang=en&amp;theme=light#acte-1" target="_blank" rel="noopener" data-en="Try Live Sandbox (FR / EN) ↗" data-fr="Ouvrir le bac à sable (FR / EN) ↗">Try Live Sandbox (FR / EN) ↗</a>
+          <a class="chip-link" href="https://github.com/mnnrdo/narrative-wiki-editor" target="_blank" rel="noopener">GitHub (MIT) ↗</a>
         </div>
       </div>
       <p class="study-lead"
-         data-en="Local-first interactive story tree, cross-linked lore encyclopedia, and non-destructive side-by-side revision workflow—built so human authors can annotate prose, let AI models read review notes, and selectively accept or reject proposed edits without losing originals. Ships with a full bilingual FR/EN demo."
-         data-fr="Arbre narratif interactif local-first, encyclopédie liée automatiquement et flux de révision côte à côte non destructif — conçu pour annoter un texte, laisser des modèles d’IA proposer des révisions à partir des notes, et garder la main sur chaque modification. Inclut une démo complète bilingue FR/EN.">
-        Local-first interactive story tree, cross-linked lore encyclopedia, and non-destructive side-by-side revision workflow—built so human authors can annotate prose, let AI models read review notes, and selectively accept or reject proposed edits without losing originals. Ships with a full bilingual FR/EN demo.
+         data-en="Local-first, zero-dependency narrative engineering environment combining a branching story tree, side-by-side AI-assisted revision review, a pure-SVG interactive <strong>Relationship Map</strong> with playable timeline (<code>▶ Play</code> pausing at branching choices), an epistemic <strong>Character Knowledge Matrix</strong> with a dedicated <strong>👁️ Player</strong> column and automatic dramatic irony detection, and a branch-aware <strong>Narrative Consistency Audit</strong>. Runs fully in the browser as an editable sandbox (<code>localStorage</code>, “Create My Story”, Undo/Redo, versioned JSON import/export, offline Chrome Translator API), verified by an 8/8 Python test suite and WCAG AA/AAA contrast in light &amp; dark modes."
+         data-fr="Environnement d’ingénierie narrative local-first et sans dépendance réunissant arbre de quêtes à embranchements, révision côte à côte assistée par IA, <strong>carte interactive des relations</strong> en SVG pur avec chronologie jouable (<code>▶ Play</code> avec pause interactive aux choix), <strong>matrice épistémique des savoirs</strong> avec colonne dédiée <strong>👁️ Joueur</strong> et détection automatique d’ironie dramatique, et <strong>audit automatisé de cohérence narrative</strong> (global ou par chemin actif). Entièrement éditable dans le navigateur (« Créer mon histoire », <code>localStorage</code>, Annuler/Rétablir, import/export JSON versionné, API Chrome Translator hors ligne), vérifié par 8/8 tests Python et conforme WCAG AA/AAA clair/sombre.">
+        Local-first, zero-dependency narrative engineering environment combining a branching story tree, side-by-side AI-assisted revision review, a pure-SVG interactive <strong>Relationship Map</strong> with playable timeline (<code>▶ Play</code> pausing at branching choices), an epistemic <strong>Character Knowledge Matrix</strong> with a dedicated <strong>👁️ Player</strong> column and automatic dramatic irony detection, and a branch-aware <strong>Narrative Consistency Audit</strong>. Runs fully in the browser as an editable sandbox (<code>localStorage</code>, “Create My Story”, Undo/Redo, versioned JSON import/export, offline Chrome Translator API), verified by an 8/8 Python test suite and WCAG AA/AAA contrast in light &amp; dark modes.
       </p>
+
+      <div class="editor-meta-strip">
+        <span class="tag accent" data-en="Demo: 15 steps · 2 endings · 10 lore entries · 11 evolving links · 5 secrets" data-fr="Démo : 15 étapes · 2 fins · 10 fiches · 11 relations évolutives · 5 savoirs">Demo: 15 steps · 2 endings · 10 lore entries · 11 evolving links · 5 secrets</span>
+        <span class="tag" data-en="8/8 automated Python tests" data-fr="8/8 tests Python automatisés">8/8 automated Python tests</span>
+        <span class="tag" data-en="WCAG AA/AAA · Light &amp; Dark" data-fr="WCAG AA/AAA · Clair &amp; Sombre">WCAG AA/AAA · Light &amp; Dark</span>
+      </div>
+
+      <div class="editor-pill-row">
+        <a class="chip-link editor-deeplink" data-editor-extra="" data-editor-hash="#acte-1" href="editor/index.html?lang=en&amp;theme=light#acte-1" target="_blank" rel="noopener" data-en="Quest Tree ↗" data-fr="Arbre de quêtes ↗">Quest Tree ↗</a>
+        <a class="chip-link editor-deeplink" data-editor-extra="&amp;view=recit&amp;rev=1" data-editor-hash="#acte-1" href="editor/index.html?lang=en&amp;theme=light&amp;view=recit&amp;rev=1#acte-1" target="_blank" rel="noopener" data-en="Story &amp; Before/After Diff ↗" data-fr="Histoire &amp; Diff Avant/Après ↗">Story &amp; Before/After Diff ↗</a>
+        <a class="chip-link editor-deeplink" data-editor-extra="&amp;step=demo-route&amp;play=1" data-editor-hash="#relations" href="editor/index.html?lang=en&amp;theme=light&amp;step=demo-route&amp;play=1#relations" target="_blank" rel="noopener" data-en="Relations &amp; Timeline (▶ Play) ↗" data-fr="Relations &amp; Chronologie (▶ Play) ↗">Relations &amp; Timeline (▶ Play) ↗</a>
+        <a class="chip-link editor-deeplink" data-editor-extra="&amp;step=demo-digue" data-editor-hash="#savoirs" href="editor/index.html?lang=en&amp;theme=light&amp;step=demo-digue#savoirs" target="_blank" rel="noopener" data-en="Knowledge Matrix (👁️ Player) ↗" data-fr="Matrice des savoirs (👁️ Joueur) ↗">Knowledge Matrix (👁️ Player) ↗</a>
+        <a class="chip-link editor-deeplink" data-editor-extra="" data-editor-hash="#coherence" href="editor/index.html?lang=en&amp;theme=light#coherence" target="_blank" rel="noopener" data-en="Consistency Audit ↗" data-fr="Audit de cohérence ↗">Consistency Audit ↗</a>
+      </div>
+
       <div class="media-grid-2">
-        <div class="media-frame light">
-          <img id="img-editor-tree" src="assets/editor-tree-light.png" data-light="assets/editor-tree-light.png" data-dark="assets/editor-tree-dark.png" alt="Narrative Wiki Editor branching story tree">
-        </div>
-        <div class="media-frame light">
-          <img id="img-editor-rev" src="assets/editor-revision-light.png" data-light="assets/editor-revision-light.png" data-dark="assets/editor-revision-dark.png" alt="Narrative Wiki Editor side-by-side AI revision and inline review notes">
-        </div>
+        <a class="media-card editor-deeplink" data-editor-extra="" data-editor-hash="#acte-1" href="editor/index.html?lang=en&amp;theme=light#acte-1" target="_blank" rel="noopener">
+          <img class="theme-img" src="assets/editor-tree-light.png" data-light="assets/editor-tree-light.png" data-dark="assets/editor-tree-dark.png" alt="Narrative Wiki Editor branching story tree">
+          <div class="media-card-cap"><span data-en="1 · Branching Story Tree &amp; Side Quests" data-fr="1 · Arbre narratif &amp; quêtes secondaires">1 · Branching Story Tree &amp; Side Quests</span><span>↗</span></div>
+        </a>
+        <a class="media-card editor-deeplink" data-editor-extra="&amp;step=demo-route&amp;play=1" data-editor-hash="#relations" href="editor/index.html?lang=en&amp;theme=light&amp;step=demo-route&amp;play=1#relations" target="_blank" rel="noopener">
+          <img class="theme-img" src="assets/editor-relations-light.png" data-light="assets/editor-relations-light.png" data-dark="assets/editor-relations-dark.png" alt="Narrative Wiki Editor interactive SVG relationship map and playable timeline">
+          <div class="media-card-cap"><span data-en="2 · Interactive Relationship Map &amp; Timeline" data-fr="2 · Carte des relations &amp; chronologie">2 · Interactive Relationship Map &amp; Timeline</span><span>↗</span></div>
+        </a>
+        <a class="media-card editor-deeplink" data-editor-extra="&amp;step=demo-digue" data-editor-hash="#savoirs" href="editor/index.html?lang=en&amp;theme=light&amp;step=demo-digue#savoirs" target="_blank" rel="noopener">
+          <img class="theme-img" src="assets/editor-savoirs-light.png" data-light="assets/editor-savoirs-light.png" data-dark="assets/editor-savoirs-dark.png" alt="Narrative Wiki Editor epistemic character knowledge matrix with Player column and dramatic irony">
+          <div class="media-card-cap"><span data-en="3 · Epistemic Knowledge Matrix &amp; Dramatic Irony" data-fr="3 · Matrice des savoirs &amp; ironie dramatique">3 · Epistemic Knowledge Matrix &amp; Dramatic Irony</span><span>↗</span></div>
+        </a>
+        <a class="media-card editor-deeplink" data-editor-extra="" data-editor-hash="#coherence" href="editor/index.html?lang=en&amp;theme=light#coherence" target="_blank" rel="noopener">
+          <img class="theme-img" src="assets/editor-coherence-light.png" data-light="assets/editor-coherence-light.png" data-dark="assets/editor-coherence-dark.png" alt="Narrative Wiki Editor automated narrative consistency audit">
+          <div class="media-card-cap"><span data-en="4 · Automated Branch-Aware Consistency Audit" data-fr="4 · Audit automatisé de cohérence narrative">4 · Automated Branch-Aware Consistency Audit</span><span>↗</span></div>
+        </a>
       </div>
     </article>
   </section>
@@ -1644,23 +1715,23 @@
 
   // --- Theme (auto-adapts to OS prefers-color-scheme + manual override) ---
   const btnTheme = document.getElementById('btn-theme');
-  const imgTree = document.getElementById('img-editor-tree');
-  const imgRev = document.getElementById('img-editor-rev');
-  const demoLink = document.getElementById('editor-demo-link');
+  const themeImgs = document.querySelectorAll('.theme-img[data-light][data-dark]');
+  const editorLinks = document.querySelectorAll('.editor-deeplink');
   let currentTheme = 'light';
 
   function syncDemoLink() {
-    if (demoLink) {
-      demoLink.href = 'editor/index.html?lang=' + currentLang + '&theme=' + currentTheme + '#acte-1';
-    }
+    editorLinks.forEach(a => {
+      const extra = a.dataset.editorExtra || '';
+      const hash = a.dataset.editorHash || '#acte-1';
+      a.href = 'editor/index.html?lang=' + currentLang + '&theme=' + currentTheme + extra + hash;
+    });
   }
 
   function setTheme(t, persist) {
     currentTheme = t === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', currentTheme);
     if (btnTheme) btnTheme.textContent = currentTheme === 'dark' ? '☀' : '☾';
-    if (imgTree) imgTree.src = imgTree.dataset[currentTheme];
-    if (imgRev) imgRev.src = imgRev.dataset[currentTheme];
+    themeImgs.forEach(img => { img.src = img.dataset[currentTheme]; });
     syncDemoLink();
     if (persist) {
       try { localStorage.setItem('manon-sci-portfolio-theme', currentTheme); } catch (e) {}
